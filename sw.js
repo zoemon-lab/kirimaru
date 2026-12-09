@@ -1,7 +1,7 @@
 /* Web app cache only. Never stores API requests, answers, API keys, or release control. */
-const CACHE = 'kirimaru-web-20261111-audit-20';
+const CACHE = 'kirimaru-web-20261111-audit-21';
 const SHELL = ['./', './index.html', './web-release.js', './compatibility.js', './ai-layout.js?v=feedback-2', './web-tools.js?v=multi-page-1', './tutorial.js', './return-pdf.js', './security.js?v=task-guide-1', './web-tools.css', './privacy.html', './support.html', './licenses.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './vendor/xlsx-export.js?v=task-guide-1', './vendor/jspdf@4.2.1/dist/jspdf.umd.min.js', './vendor/pdfjs-dist@6.3.289/legacy/build/pdf.min.mjs', './vendor/pdfjs-dist@6.3.289/legacy/build/pdf.worker.min.mjs'];
-self.addEventListener('install', e => e.waitUntil((async () => { await (await caches.open(CACHE)).addAll(SHELL); await self.skipWaiting(); })()));
+self.addEventListener('install', e => e.waitUntil((async () => { await (await caches.open(CACHE)).addAll(SHELL.map(u => new Request(u, { cache: 'reload' }))); await self.skipWaiting(); })()));
 self.addEventListener('activate', e => e.waitUntil((async () => {
   for (const key of await caches.keys()) if (key.startsWith('kirimaru-') && key !== CACHE) await caches.delete(key);
   await self.clients.claim();
